@@ -1,12 +1,19 @@
-#!/bin/sh
-a=1
+
+#!/bin/bash
+
+echo "Fibonacci Series"
+
+read -p "Enter the number of terms: " n
+
+a=0
 b=1
-echo $a
-echo $b
-for I in 1 2 3 4 5 6 7 8
+
+for ((i=1; i<=n; i++))
 do
-c=a
-b=$a
-b=$(($a+$c))
-echo $b
+    echo -n "$a "
+    next=$((a + b))
+    a=$b
+    b=$next
 done
+
+echo
